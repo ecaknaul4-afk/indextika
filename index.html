@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile | Echak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS RESET & VARIABLE --- */
+        :root {
+            --primary-blue: #00a8ff;
+            --primary-yellow: #fbc531;
+            --dark-bg: #1e272e;
+            --light-bg: #f5f6fa;
+            --card-white: #ffffff;
+            --text-dark: #2f3640;
+            --text-muted: #718093;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 60%, #2c3a47 100%);
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Elemen Dekoratif Cipratan Warna (Merujuk ke Gambar) */
+        .hero::before, .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 1;
+        }
+
+        .hero::before {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-blue);
+            top: -50px;
+            left: -50px;
+        }
+
+        .hero::after {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-yellow);
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-yellow);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #dcdde1;
+            margin-bottom: 2rem;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+
+        .badge:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .btn-scroll {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 168, 255, 0.4);
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-scroll:hover {
+            background: var(--primary-yellow);
+            color: var(--dark-bg);
+            box-shadow: 0 4px 15px rgba(251, 197, 49, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 1100px;
+            margin: -50px auto 50px auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* --- MAIN CARD --- */
+        .main-card {
+            background: var(--card-white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--dark-bg);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        /* Grid System */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .main-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Biodata List */
+        .bio-list {
+            list-style: none;
+        }
+
+        .bio-list li {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .bio-list li i {
+            color: var(--primary-blue);
+            width: 30px;
+            font-size: 1.1rem;
+            margin-top: 3px;
+        }
+
+        .bio-list li strong {
+            width: 150px;
+            flex-shrink: 0;
+            color: var(--text-dark);
+        }
+
+        .bio-list li span {
+            color: var(--text-muted);
+        }
+
+        /* Hobi & Keahlian Box */
+        .hobby-box, .skill-box {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .hobby-box h4, .skill-box h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hobby-box i, .skill-box i {
+            color: var(--primary-blue);
+        }
+
+        /* Timeline Pendidikan & Kerja */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px dashed #dcdde1;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -41px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--card-white);
+            border: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.1rem;
+            color: var(--dark-bg);
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-item .year {
+            font-size: 0.85rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: #eef1f6;
+            border-top: 1px solid #dcdde1;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Halo, Saya</p>
+            <h1>Serafina Mustika <span>Naul</span></h1>
+            
+            <div class="badge-container">
+                <span class="badge"><i class="fa-solid fa-laptop-code"></i> Teknologi Informasi</span>
+                <span class="badge"><i class="fa-solid fa-palette"></i> Designer</span>
+                <span class="badge"><i class="fa-solid fa-rectangle-ad"></i> Admin Marketing</span>
+            </div>
+
+            <p>"Siapkan Tampilan Website Yang Menarik Untuk Bisnis Anda. Tampilan yang nyaman dan user friendly untuk pengguna web."</p>
+            
+            <a href="#profile" class="btn-scroll">Lihat Profil <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+    </section>
+
+    <div class="container" id="profile">
+        <div class="main-card">
+            
+            <div class="grid-2">
+                <div>
+                    <h3 class="section-title">Biodata Pribadi</h3>
+                    <ul class="bio-list">
+                        <li>
+                            <i class="fa-solid fa-user"></i>
+                            <strong>Nama Panggilan</strong>
+                            <span>Echak</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <strong>TTL</strong>
+                            <span>Ketang, 12 Oktober 2005</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <strong>Fokus Studi</strong>
+                            <span>S1 - Teknologi Informasi</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="section-title">Keahlian & Minat</h3>
+                    <div class="skill-box">
+                        <h4><i class="fa-solid fa-pen-nib"></i> Keahlian Kreatif</h4>
+                        <p>Desain Grafis & Kreator Konten Visual</p>
+                    </div>
+                    <div class="hobby-box">
+                        <h4><i class="fa-solid fa-book-bookmark"></i> Hobi Akademik</h4>
+                        <p>Membaca & Menulis</p>
+                    </div>
+                    <div class="hobby-box">
+                        <h4><i class="fa-solid fa-fist-raised"></i> Hobi Non-Akademik</h4>
+                        <p>Badminton & Bola Voli</p>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border: 0; height: 1px; background: #eef1f6; margin-bottom: 3rem;">
+
+            <div class="grid-2">
+                <div>
+                    <h3 class="section-title">Riwayat Pendidikan</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>S1 - Teknologi Informasi</h4>
+                            <p>Perguruan Tinggi</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>SMAK St. Stefanus Ketang</h4>
+                            <p>Sekolah Menengah Atas</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>SMPK St. Stefanus Ketang</h4>
+                            <p>Sekolah Menengah Pertama</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>SDK Lamba Ketang</h4>
+                            <p>Sekolah Dasar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="section-title">Pengalaman Kerja</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>Admin Marketing</h4>
+                            <p>Mengelola strategi pemasaran, komunikasi digital, dan penataan visual promosi yang adaptif.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Serafina Mustika Naul. Built with <i class="fa-solid fa-heart" style="color: var(--primary-blue)"></i> and Passion.</p>
+    </footer>
+
+</body>
+</html>
